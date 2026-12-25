@@ -119,6 +119,11 @@ thresholds (hysteresis), so small wobbles around one threshold are not counted t
   reps. Wrist height counted all of them.
 - Curls start from the first frame's state (`auto_start`), so a video that begins mid-lift
   still counts that lift, like a person would.
+- The value has to stay below `down` for **2 frames in a row** before it counts as down
+  (WBS-R.5.2), so a single misread frame doesn't start a rep. At the end of my push-up
+  recording one frame at 105° counted a 6th push-up. On all evaluation videos plus my clips,
+  2 frames counted every rep right; 3 frames already missed a dataset push-up whose bottom
+  only lasted 2 frames.
 
 ### How the thresholds were chosen and tested
 
@@ -174,8 +179,9 @@ Roadmap target: < 100 ms per frame. Pose detection takes almost all the time.
   short range of motion may not be counted.
 - **Testing on my own recordings** (December 2026, 6 clips, 29 reps) recognized every
   exercise and counted 5 of 6 clips right, but found three problems the dataset did not
-  show: shallow squats (knee only down to 102–116°) were not counted (fixed in R.5.1), a 2-frame pose glitch
-  when getting up counted an extra push-up on a 480p copy, and in the live API standing
+  show: shallow squats (knee only down to 102–116°) were not counted (fixed in R.5.1), a
+  one-frame pose glitch when getting up counted an extra push-up on a 480p copy (fixed in
+  R.5.2), and in the live API standing
   still after squats switched the detected exercise to curl. They are fixed separately
   (WBS-R.5.1 to R.5.3).
 - **License.** The dataset is CC BY-NC-SA 4.0 and mostly sourced from YouTube, so the

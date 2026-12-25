@@ -38,6 +38,10 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
   project never uses it. The ignore comes out when Pillow releases a fix. (WBS-R.5)
 
 ### Fixed
+- A single misread frame no longer counts as a rep: the value has to stay below the "down"
+  threshold for 2 frames in a row. A glitch when I got up after my push-ups had counted a
+  6th one. Checked on all evaluation videos (50 push-ups, 23 curls, 22 squats, all right).
+  (WBS-R.5.2)
 - Shallow squats are counted: the squat threshold went from 100/140 to 120/140 after my own
   recording showed squats down to only 102–116° being missed (2 of 5). A second squat clip
   and a unit test with those angles cover it. (WBS-R.5.1)
