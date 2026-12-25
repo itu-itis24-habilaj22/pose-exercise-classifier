@@ -106,7 +106,7 @@ thresholds (hysteresis), so small wobbles around one threshold are not counted t
 
 | Exercise | Signal | Thresholds | A rep is counted when |
 |---|---|---|---|
-| Squat | knee angle (3D) | 100° / 140° | the knee goes below 100°, then back above 140° (standing up) |
+| Squat | knee angle (3D) | 120° / 140° | the knee goes below 120°, then back above 140° (standing up) |
 | Push-up | elbow angle (3D) | 110° / 140° | the elbow goes below 110°, then back above 140° (arms straight) |
 | Curl | wrist height (2D) | 0.3 / 0.6 | the wrists rise above 0.6 (bar at the top), after being below 0.3 |
 
@@ -135,6 +135,12 @@ straighten as fully as the textbook movement.
 | Curl | 5 | 5 | **18 / 18** |
 
 The squat counter was also tested live on a webcam (5 / 5). Roadmap target: > 95%.
+
+In December 2026 I tested on my own recordings and the squat threshold was lowered from 100°
+to 120° (WBS-R.5.1): in one clip the first three squats only went down to 102–116°, and only
+2 of 5 were counted. With 120° / 140° the dataset videos still give 13 / 13 and my two squat
+clips give 9 / 9. The cost is that a squat down to about 120° now counts as a rep; judging
+depth is left to the form score (FR-16).
 
 ## 5. Speed
 
@@ -168,7 +174,7 @@ Roadmap target: < 100 ms per frame. Pose detection takes almost all the time.
   short range of motion may not be counted.
 - **Testing on my own recordings** (December 2026, 6 clips, 29 reps) recognized every
   exercise and counted 5 of 6 clips right, but found three problems the dataset did not
-  show: shallow squats (knee only down to 102–116°) were not counted, a 2-frame pose glitch
+  show: shallow squats (knee only down to 102–116°) were not counted (fixed in R.5.1), a 2-frame pose glitch
   when getting up counted an extra push-up on a 480p copy, and in the live API standing
   still after squats switched the detected exercise to curl. They are fixed separately
   (WBS-R.5.1 to R.5.3).

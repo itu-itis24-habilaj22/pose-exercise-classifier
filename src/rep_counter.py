@@ -9,8 +9,10 @@
 # `joint` is also the joint whose visibility check_quality.py checks.
 EXERCISES = {
     # In dataset videos (often filmed from the front) standing up only reaches 140-155 deg;
-    # 100/140 counted 13/13 reps on 8 test videos (100/160 counted 8).
-    "squat": {"signal": "angle", "joint": "knee", "down": 100, "up": 140},
+    # 100/140 counted 13/13 reps on 8 test videos (100/160 counted 8). My own recording had
+    # shallow squats going down to only 102-116 deg (2 of 5 counted), so `down` is 120
+    # (WBS-R.5.1): 13/13 on the dataset videos and 9/9 on my clips.
+    "squat": {"signal": "angle", "joint": "knee", "down": 120, "up": 140},
     # Push-ups in the dataset often only reach 95-105 deg at the bottom; 110/140 counted
     # 30/30 reps on 5 test videos (90/150 counted 13).
     "pushup": {"signal": "angle", "joint": "elbow", "down": 110, "up": 140},
