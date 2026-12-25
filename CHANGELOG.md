@@ -32,6 +32,11 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
 - The detection test uses my own clips instead of Kaggle videos, and the coverage minimum
   went from 54% to 67%. (WBS-R.5)
 
+### Security
+- The dependency scan ignores CVE-2026-137940, a crash in Pillow's ImageMath with no fixed
+  version yet. Pillow is only installed because of matplotlib (via mediapipe), and this
+  project never uses it. The ignore comes out when Pillow releases a fix. (WBS-R.5)
+
 ### Fixed
 - Five issues reported by ruff: import order, an unused import in the training notebook and
   two lines over 100 characters. (WBS-R.1, #1)
