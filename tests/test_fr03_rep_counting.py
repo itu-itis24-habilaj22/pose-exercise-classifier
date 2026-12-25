@@ -84,6 +84,17 @@ def test_every_exercise_has_a_working_counter():
         assert make_counter(exercise).count == 0
 
 
+def test_shallow_squats_are_counted():
+    # The lowest knee angles of the 5 squats in my squats2 recording: the first three only
+    # went down to 102-116 deg and were missed with a 100 deg threshold (WBS-R.5.1).
+    counter = make_counter("squat")
+    for bottom in [116, 104, 102, 89, 88]:
+        counter.update(165)
+        counter.update(bottom)
+    counter.update(165)
+    assert counter.count == 5
+
+
 class Point:
     def __init__(self, y, visibility=1.0):
         self.x, self.y, self.z, self.visibility = 0.5, y, 0.0, visibility

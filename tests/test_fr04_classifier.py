@@ -39,6 +39,7 @@ def test_no_person_means_no_answer(lstm):
     ("pushup_1.mp4", "pushup", 5),
     ("curl_1.mp4", "curl", 5),
     ("squat_1.mp4", "squat", 4),
+    ("squat_2.mp4", "squat", 5),  # shallow squats (WBS-R.5.1)
 ])
 def test_prediction_script_on_my_clips(lstm, video, exercise, reps):
     # The same steps as `python src/predict.py VIDEO`: every 30-frame sequence votes.
