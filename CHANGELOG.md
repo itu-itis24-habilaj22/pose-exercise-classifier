@@ -17,6 +17,10 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
   pass, no force pushes or deletion. (WBS-R.2)
 - Requirement IDs in `docs/REQUIREMENTS.md`, the work breakdown in `docs/WBS.md`, a pull
   request template, `CONTRIBUTING.md` and this changelog. (WBS-R.3, #2)
+- Three short clips I recorded myself (curl, push-up, squat) in `tests/fixtures/videos/`,
+  and a classifier test for FR-04. (WBS-R.5)
+- The model files are attached to the `v0.2.0-baseline` release, and CI downloads them, so
+  the end-to-end tests run on GitHub instead of being skipped. (WBS-R.5)
 
 ### Changed
 - `requirements.txt` only lists what the app needs to run. pytest, Jupyter, matplotlib and
@@ -24,7 +28,14 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
 - The CI workflow file was renamed from `tests.yml` to `ci.yml`. (WBS-R.1, #1)
 - The repository is now public. (WBS-R.2)
 - Test files are named by requirement ID, for example `test_auth.py` is now
-  `test_fr06_auth.py`. The tests themselves did not change. (WBS-R.4)
+  `test_fr06_auth.py`. The tests themselves did not change. (WBS-R.4, #3)
+- The detection test uses my own clips instead of Kaggle videos, and the coverage minimum
+  went from 54% to 67%. (WBS-R.5)
+
+### Security
+- The dependency scan ignores CVE-2026-137940, a crash in Pillow's ImageMath with no fixed
+  version yet. Pillow is only installed because of matplotlib (via mediapipe), and this
+  project never uses it. The ignore comes out when Pillow releases a fix. (WBS-R.5)
 
 ### Fixed
 - Five issues reported by ruff: import order, an unused import in the training notebook and

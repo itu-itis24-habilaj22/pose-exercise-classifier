@@ -35,8 +35,16 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 ```
 
-The MediaPipe model `models/pose_landmarker_full.task` must be downloaded separately
-(MediaPipe Pose Landmarker, full).
+The two model files are not in git. They are attached to the
+[v0.2.0-baseline release](https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/releases/tag/v0.2.0-baseline);
+download them into `models/`:
+
+```powershell
+gh release download v0.2.0-baseline --dir models --pattern "*.task" --pattern "*.pt"
+```
+
+For development (tests, linting, notebooks) install `requirements-dev.txt` instead of
+`requirements.txt`.
 
 ## Usage
 

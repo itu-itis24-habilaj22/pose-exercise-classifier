@@ -66,8 +66,9 @@ python -m pytest --cov --cov-report=term-missing
 pip-audit
 ```
 
-The detection tests in `tests/test_fr10_detection.py` need the trained model and the dataset videos.
-They are skipped when those files are missing, which is the case on GitHub for now.
+The end-to-end tests (`test_fr04_classifier.py`, `test_fr10_detection.py`) need the two
+model files in `models/` and are skipped without them. Download them once from the
+`v0.2.0-baseline` release (see the README); CI does the same.
 
 ## Review
 
