@@ -37,6 +37,7 @@ def test_no_person_means_no_answer(lstm):
 
 @pytest.mark.parametrize("video, exercise, reps", [
     ("pushup_1.mp4", "pushup", 5),
+    ("pushup_1_full.mp4", "pushup", 5),  # with getting up at the end (WBS-R.5.2)
     ("curl_1.mp4", "curl", 5),
     ("squat_1.mp4", "squat", 4),
     ("squat_2.mp4", "squat", 5),  # shallow squats (WBS-R.5.1)

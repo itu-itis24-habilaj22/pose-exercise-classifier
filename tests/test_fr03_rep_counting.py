@@ -89,10 +89,29 @@ def test_shallow_squats_are_counted():
     # went down to 102-116 deg and were missed with a 100 deg threshold (WBS-R.5.1).
     counter = make_counter("squat")
     for bottom in [116, 104, 102, 89, 88]:
-        counter.update(165)
-        counter.update(bottom)
-    counter.update(165)
+        feed(counter, [165] * 10 + [bottom] * 10)  # 1/3 s at the bottom, like a real squat
+    feed(counter, [165] * 10)
     assert counter.count == 5
+
+
+def feed(counter, values):
+    for value in values:
+        counter.update(value)
+
+
+def test_one_frame_glitch_is_not_a_rep():
+    # The end of my full push-up recording: getting up, MediaPipe misread the elbow for a
+    # single frame (105 deg) on the 480p copy, which counted a 6th push-up (WBS-R.5.2).
+    counter = make_counter("pushup")
+    feed(counter, [170, 168, 112, 105, 131, 144, 153])
+    assert counter.count == 0
+
+
+def test_real_push_up_bottom_still_counts():
+    # In my recordings the elbow stays below the threshold for 16-18 frames per push-up.
+    counter = make_counter("pushup")
+    feed(counter, [170] * 5 + [85] * 16 + [170] * 5)
+    assert counter.count == 1
 
 
 class Point:
