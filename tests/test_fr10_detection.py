@@ -86,6 +86,7 @@ def test_end_session_returns_summary_then_session_is_gone(client, auth):
     ("pushup_1.mp4", "pushup", 5),
     ("curl_1.mp4", "curl", 5),
     ("squat_1.mp4", "squat", 4),
+    ("squat_2.mp4", "squat", 5),  # shallow squats (WBS-R.5.1)
 ])
 def test_recognizes_exercise_and_counts_reps(client, auth, video, exercise, reps):
     # No exercise chosen: the classifier decides what to count. The rep counts are

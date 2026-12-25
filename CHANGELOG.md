@@ -38,6 +38,9 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
   project never uses it. The ignore comes out when Pillow releases a fix. (WBS-R.5)
 
 ### Fixed
+- Shallow squats are counted: the squat threshold went from 100/140 to 120/140 after my own
+  recording showed squats down to only 102–116° being missed (2 of 5). A second squat clip
+  and a unit test with those angles cover it. (WBS-R.5.1)
 - Five issues reported by ruff: import order, an unused import in the training notebook and
   two lines over 100 characters. (WBS-R.1, #1)
 

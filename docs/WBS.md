@@ -55,7 +55,7 @@ Phase 2B, backend:
 | R.3 | Nov 24 | `docs/wbs-r.3-requirements-wbs` | Requirements, WBS, PR template, contributing guide, changelog | Done (PR #2) |
 | R.4 | Nov 24 | `test/wbs-r.4-tests-by-requirement` | Rename test files with requirement IDs | Done (PR #3) |
 | R.5 | Dec 25 | `test/wbs-r.5-ml-tests-in-ci` | Run the detection tests in CI with my own clips and the models from the release, add a classifier test, raise the coverage gate | In progress |
-| R.5.1 | | `fix/wbs-r.5-shallow-squats` | Bug found with my clips: shallow squats (knee 102–116°) are not counted at 100/140 (2 of 5) | Planned |
+| R.5.1 | Dec 25 | `fix/wbs-r.5-shallow-squats` | Bug found with my clips: shallow squats (knee 102–116°) are not counted at 100/140 (2 of 5); threshold now 120/140 | In progress |
 | R.5.2 | | `fix/wbs-r.5-short-dips` | Bug found with my clips: a 2-frame pose glitch after the last push-up counts as an extra rep | Planned |
 | R.5.3 | | `fix/wbs-r.5-exercise-switch` | Bug found with my clips: standing still after squats switches the detected exercise to curl, so the summary would save the wrong exercise | Planned |
 | R.6 | Dec 21 to Dec 24 | `chore/wbs-r.6-cleanup` | Move learning scripts out of `src/`, pin versions, trim the progress log | Planned |
