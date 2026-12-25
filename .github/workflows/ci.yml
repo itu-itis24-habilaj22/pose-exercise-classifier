@@ -51,10 +51,20 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt
 
-      # The detection tests skip here (models/ and the videos are not in git), so the
-      # minimum is the coverage measured without them: 54%. Raise it in WBS-R.5.
+      # The model files are not in git; they are attached to the v0.2.0-baseline release.
+      # The checksums make sure the tests run with exactly these files.
+      - name: Download the model files
+        run: |
+          BASE=https://github.com/${{ github.repository }}/releases/download/v0.2.0-baseline
+          curl -fsSL -o models/pose_landmarker_full.task "$BASE/pose_landmarker_full.task"
+          curl -fsSL -o models/exercise_classifier_lstm.pt "$BASE/exercise_classifier_lstm.pt"
+          sha256sum -c <<'EOF'
+          4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad  models/pose_landmarker_full.task
+          8ef1c60ed25b0e1d1be25a8e89c34a2b15c6bfecd78f6946e1e3a8b084c98f55  models/exercise_classifier_lstm.pt
+          EOF
+
       - name: Run the tests with a coverage minimum
-        run: python -m pytest -v --cov --cov-report=term-missing --cov-fail-under=54
+        run: python -m pytest -v --cov --cov-report=term-missing --cov-fail-under=67
 
   dependency-scan:
     runs-on: ubuntu-24.04

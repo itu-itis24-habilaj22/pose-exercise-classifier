@@ -6,10 +6,12 @@ import pytest
 
 from backend.ml_engine import models_available
 
-VIDEOS = Path(__file__).resolve().parent.parent / "data" / "raw_videos"
+# Short clips I recorded myself (480p, see tests/fixtures/videos/README.md).
+VIDEOS = Path(__file__).resolve().parent / "fixtures" / "videos"
 
+# The model files are not in git. CI downloads them from the v0.2.0-baseline release.
 pytestmark = pytest.mark.skipif(not models_available(),
-                                reason="needs the git-ignored model files in models/")
+                                reason="needs the model files in models/ (see README)")
 
 
 @pytest.fixture
@@ -33,9 +35,8 @@ def send(client, auth, session_id, image_bytes):
 
 def stream_video(client, auth, session_id, video):
     """Send every frame of a video as a JPEG, like the website would from the camera."""
-    if not video.exists():
-        pytest.skip(f"needs the dataset video {video.name}")
     cap = cv2.VideoCapture(str(video))
+    assert cap.isOpened(), f"could not open {video}"
     result = None
     while True:
         ok, frame = cap.read()
@@ -82,13 +83,13 @@ def test_end_session_returns_summary_then_session_is_gone(client, auth):
 
 
 @pytest.mark.parametrize("video, exercise, reps", [
-    ("pushup/push-up_2.mp4", "pushup", 2),
-    ("curl/barbell biceps curl_7.mp4", "curl", 2),
-    ("squat/squat_8.mp4", "squat", 1),
+    ("pushup_1.mp4", "pushup", 5),
+    ("curl_1.mp4", "curl", 5),
+    ("squat_1.mp4", "squat", 4),
 ])
 def test_recognizes_exercise_and_counts_reps(client, auth, video, exercise, reps):
-    # No exercise chosen: the classifier decides what to count. Rep counts are the
-    # hand-counted values from the rep counter evaluation.
+    # No exercise chosen: the classifier decides what to count. The rep counts are
+    # what I counted myself while recording.
     session_id = start(client, auth)
     result = stream_video(client, auth, session_id, VIDEOS / video)
     assert result["detected_exercise"] == exercise

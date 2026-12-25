@@ -39,23 +39,25 @@ using IDs, so for those I matched the existing tests to the requirements afterwa
 | NFR-04 | Passwords stored only as bcrypt hashes; no secrets in the repository | 2 | Met |
 | NFR-05 | Served over HTTPS, so phone browsers allow camera access | 4 | Planned |
 | NFR-06 | Usable on desktop and phone browsers | 3–4 | Planned |
-| NFR-07 | Test coverage of at least 80% for the backend and the ML modules | R | In progress: 54% in CI (gate in `ci.yml`) |
+| NFR-07 | Test coverage of at least 80% for the backend and the ML modules | R | In progress: 67% in CI (gate in `ci.yml`) |
 
 The numbers for NFR-01 to NFR-03 and how they were measured are in
 [ML_MODEL_DOCS.md](ML_MODEL_DOCS.md).
 
 ## Which tests cover which requirement
 
-Test counts are what pytest collects (parametrized tests count once per case), 74 in total.
-The detection tests need the trained model and the dataset videos, which are not in the
-repository, so they are skipped on GitHub. WBS-R.5 will make them run in CI.
+Test counts are what pytest collects (parametrized tests count once per case), 79 in total.
+The end-to-end tests use three short clips I recorded myself (`tests/fixtures/videos/`) and
+the two model files attached to the `v0.2.0-baseline` release, which CI downloads, so all of
+them run on GitHub.
 
 | ID | Test file | Tests | What they check |
 |---|---|---|---|
 | FR-01 | `tests/test_fr01_normalize.py` | 4 | Hips at the origin and torso as one unit, same pose anywhere in the image gives the same result, one scale per video, missing frames stay missing |
 | FR-02 | `tests/test_fr02_sequences.py` | 5 | Window count and shape, short gaps filled, long gaps left missing, windows with missing frames skipped, video shorter than one window |
 | FR-03 | `tests/test_fr03_rep_counting.py` | 13 | Joint angles (2D and 3D), wrist height, full reps counted, half reps not counted, wobble at the bottom counts once, auto start for curls, a working counter for every exercise |
-| FR-03, FR-04, FR-10 | `tests/test_fr10_detection.py` | 8 | Detection needs login, bad input rejected, sessions are private, summary at the end; one push-up, one curl and one squat video streamed frame by frame must give the right exercise and rep count (skipped in CI) |
+| FR-03, FR-04 | `tests/test_fr04_classifier.py` | 5 | The LSTM knows the three exercises, no person gives no answer, and the prediction script recognizes each of my clips by a clear majority and counts its reps |
+| FR-03, FR-04, FR-10 | `tests/test_fr10_detection.py` | 8 | Detection needs login, bad input rejected, sessions are private, summary at the end; my push-up, curl and squat clips streamed frame by frame through the API must give the right exercise and rep count |
 | FR-05 | `tests/test_fr05_health.py` | 3 | Health endpoint, unknown URL gives 404, CORS only allows the React dev server |
 | FR-06, NFR-04 | `tests/test_fr06_auth.py` | 9 | Signup and login, password stored hashed, bad data and duplicates rejected, invalid, foreign and expired tokens rejected, premium-only access |
 | FR-07 | `tests/test_fr07_models.py` | 6 | New users are free tier, unique emails, workouts and history belong to a user and are deleted with them, the 3 exercises are seeded once |
@@ -66,8 +68,9 @@ repository, so they are skipped on GitHub. WBS-R.5 will make them run in CI.
 
 - FR-02: the split by video is done in `train_classifier.split_by_video`, which has no unit
   test yet.
-- FR-04: the classifier is only tested through `test_fr10_detection.py`, so CI never
-  checks it. A separate classifier test is planned in WBS-R.5.
+- FR-03, FR-04, FR-10: the end-to-end tests use one clip per exercise. Testing with my own
+  recordings found three bugs that the dataset videos did not show (WBS-R.5.1 to R.5.3), so
+  the clips are cut shortly after the last rep until those are fixed.
 - NFR-01 to NFR-03 are measured by scripts (`train_lstm.py`, `predict.py`,
   `benchmark_speed.py`), not by automated tests. NFR-03 becomes a test in WBS-4.5.
 - NFR-04 "no secrets in the repository" is kept by `.gitignore` (`.env` is never committed),
