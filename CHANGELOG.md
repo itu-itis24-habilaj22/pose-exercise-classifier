@@ -6,7 +6,14 @@ a GitHub Release, and the WBS IDs point to [docs/WBS.md](docs/WBS.md).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-26
+
 Phase R: bringing the work of Phases 1 and 2 into a branch and pull request workflow.
+
+### Known issues
+- On my own push-up clip with the getting-up part left in, MediaPipe 1.5 misreads the elbow as
+  bent for 4 frames and a 6th push-up is counted. The test for it is marked as an expected
+  failure. The fix is a posture check (body roughly horizontal) and is planned as WBS-R.5.4.
 
 ### Added
 - CI now has three separate checks: `lint` (ruff), `test` (pytest with a 54% coverage
@@ -83,5 +90,6 @@ before the workflow rework. Everything up to here was committed straight to `mai
   stats, premium progress and the live detection API. (WBS-2.7 to 2.12)
 - API documentation, Postman collection, and tests on GitHub Actions. (WBS-2.13, 2.14)
 
-[Unreleased]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/compare/v0.2.0-baseline...HEAD
+[Unreleased]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/compare/v0.2.0-baseline...v0.2.1
 [0.2.0-baseline]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/releases/tag/v0.2.0-baseline
