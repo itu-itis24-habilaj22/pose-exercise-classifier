@@ -87,6 +87,7 @@ def test_end_session_returns_summary_then_session_is_gone(client, auth):
     ("pushup_1_full.mp4", "pushup", 5),  # with getting up at the end (WBS-R.5.2)
     ("curl_1.mp4", "curl", 5),
     ("squat_1.mp4", "squat", 4),
+    ("squat_1_full.mp4", "squat", 4),  # standing still for 4 s at the end (WBS-R.5.3)
     ("squat_2.mp4", "squat", 5),  # shallow squats (WBS-R.5.1)
 ])
 def test_recognizes_exercise_and_counts_reps(client, auth, video, exercise, reps):
@@ -99,4 +100,5 @@ def test_recognizes_exercise_and_counts_reps(client, auth, video, exercise, reps
     assert result["reps"] == reps
     assert len(result["landmarks"]) == 33
     summary = client.delete(f"/api/detect/sessions/{session_id}", headers=auth).get_json()
+    assert summary["summary"]["exercise"] == exercise  # this is what gets saved to history
     assert summary["summary"]["reps"] == reps
