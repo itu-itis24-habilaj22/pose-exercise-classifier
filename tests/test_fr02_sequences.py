@@ -6,6 +6,7 @@ import pandas as pd
 import make_sequences
 from extract_poses import LANDMARK_NAMES, keypoints_to_table
 from make_sequences import fill_short_gaps, make_windows, pose_features
+from train_classifier import split_by_video
 
 LEFT_HIP = LANDMARK_NAMES.index("left_hip")
 RIGHT_HIP = LANDMARK_NAMES.index("right_hip")
@@ -98,3 +99,19 @@ def test_kept_videos_become_labeled_sequences(monkeypatch, capsys, tmp_path):
     assert data["y"].tolist() == [1, 1, 1, 0, 0]
     assert data["video"].tolist() == ["squat_1"] * 3 + ["curl_1"] * 2  # never squat_2
     assert "X shape: (5, 30, 66)" in capsys.readouterr().out
+
+
+def test_train_and_test_never_share_a_video():
+    # 3 exercises x 6 videos, each cut into 5 overlapping windows.
+    y = np.repeat([0, 1, 2], 30)
+    videos = np.array([f"{label}_{n // 5}" for label, n in zip(y, range(90))])
+
+    splits = list(split_by_video(y, videos, n_splits=3))
+
+    assert len(splits) == 3
+    for train, test in splits:
+        assert not set(videos[train]) & set(videos[test])  # no video on both sides
+        assert set(y[test]) == {0, 1, 2}  # every exercise is in every test part
+        assert len(set(videos[test])) == 6  # a third of the 18 videos
+    # Together the test parts hold every window exactly once.
+    assert sorted(np.concatenate([test for _, test in splits]).tolist()) == list(range(90))
