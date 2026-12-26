@@ -11,6 +11,11 @@
 
 <!-- Commands you ran and what came out. Add screenshots for UI changes. -->
 
+## AI usage and my work
+
+<!-- What the AI assistant did (drafts, code, checks) and what I did myself (decisions,
+reviewing, testing, git and GitHub). -->
+
 ## Checklist
 
 - [ ] `ruff check .` and `python -m pytest` pass locally

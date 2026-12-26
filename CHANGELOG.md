@@ -6,6 +6,17 @@ a GitHub Release, and the WBS IDs point to [docs/WBS.md](docs/WBS.md).
 
 ## [Unreleased]
 
+### Added
+- Tests for the parts of the ML pipeline that only ever ran by hand: pose extraction, the
+  video quality check, building the training sequences, the split by video, and both
+  training scripts. They use a short piece of my own clip or small made-up data, so they need
+  no dataset and run in seconds. Coverage went from 67% to 86%. (WBS-R.8)
+- Issue #10 for the push-up bug that is left for later (WBS-R.5.4).
+- The pull request template asks what an AI assistant did and what I did myself.
+
+### Changed
+- The coverage minimum in CI went from 67% to 80%, so NFR-07 is met. (WBS-R.8)
+
 ## [0.2.1] - 2026-12-26
 
 Phase R: bringing the work of Phases 1 and 2 into a branch and pull request workflow.

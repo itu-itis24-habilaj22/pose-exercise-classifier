@@ -44,7 +44,8 @@ git branch -D <branch>   # -D because git does not recognize squashed branches a
 - **Commits:** start with the WBS ID and use the imperative, for example
   `WBS-3.2: Add login form validation`. Small commits are fine; they get squashed.
 - **Pull requests:** title `WBS-<id>: <summary>`, for example `WBS-3.2: Login and signup
-  pages`. The description follows the template that GitHub fills in.
+  pages`. The description follows the template that GitHub fills in,
+  including what an AI assistant did and what I did myself.
 - **Tests:** the file name carries the requirement ID, for example `tests/test_fr06_auth.py`
   or `frontend/src/__tests__/FR-11-login.test.jsx`.
 

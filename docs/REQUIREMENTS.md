@@ -39,23 +39,26 @@ using IDs, so for those I matched the existing tests to the requirements afterwa
 | NFR-04 | Passwords stored only as bcrypt hashes; no secrets in the repository | 2 | Met |
 | NFR-05 | Served over HTTPS, so phone browsers allow camera access | 4 | Planned |
 | NFR-06 | Usable on desktop and phone browsers | 3–4 | Planned |
-| NFR-07 | Test coverage of at least 80% for the backend and the ML modules | R | Not met yet: 67% in CI (gate in `ci.yml`); planned as WBS-R.8 |
+| NFR-07 | Test coverage of at least 80% for the backend and the ML modules | R | Met: 86% (gate at 80% in `ci.yml`, WBS-R.8) |
 
 The numbers for NFR-01 to NFR-03 and how they were measured are in
 [ML_MODEL_DOCS.md](ML_MODEL_DOCS.md).
 
 ## Which tests cover which requirement
 
-Test counts are what pytest collects (parametrized tests count once per case), 87 in total.
+Test counts are what pytest collects (parametrized tests count once per case), 113 in total.
 The end-to-end tests use three short clips I recorded myself (`tests/fixtures/videos/`) and
 the two model files attached to the `v0.2.0-baseline` release, which CI downloads, so all of
 them run on GitHub.
 
 | ID | Test file | Tests | What they check |
 |---|---|---|---|
+| FR-01 | `tests/test_fr01_extract_poses.py` | 9 | Pose extraction on the first frames of my push-up clip, CSV table format and round trip, frames without a person kept, folder mode skips finished videos, clear errors for missing or broken input |
 | FR-01 | `tests/test_fr01_normalize.py` | 4 | Hips at the origin and torso as one unit, same pose anywhere in the image gives the same result, one scale per video, missing frames stay missing |
-| FR-02 | `tests/test_fr02_sequences.py` | 5 | Window count and shape, short gaps filled, long gaps left missing, windows with missing frames skipped, video shorter than one window |
+| FR-02 | `tests/test_fr02_check_quality.py` | 8 | Videos are kept or removed by detection rate and the visibility of hips, shoulders and the exercise's own joint (better side per frame); every problem is listed; the report covers only our 3 exercises |
+| FR-02 | `tests/test_fr02_sequences.py` | 8 | Window count and shape, short gaps filled, long gaps left missing, windows with missing frames skipped, video shorter than one window, 66 hip-centered values per frame, kept videos become labeled sequences in `sequences.npz`, train and test never share a video |
 | FR-03 | `tests/test_fr03_rep_counting.py` | 16 | Joint angles (2D and 3D), wrist height, full reps counted, half reps not counted, wobble at the bottom counts once, shallow squats counted, a one-frame glitch is not a rep, auto start for curls, a working counter for every exercise |
+| FR-04 | `tests/test_fr04_training.py` | 6 | On a tiny made-up dataset: class names load as plain strings, summary features, the LSTM learns, and both training scripts run end to end and save a model that loads and predicts correctly |
 | FR-03, FR-04 | `tests/test_fr04_classifier.py` | 7 | The LSTM knows the three exercises, no person gives no answer, and the prediction script recognizes each of my clips by a clear majority and counts its reps |
 | FR-03, FR-04, FR-10 | `tests/test_fr10_detection.py` | 11 | Detection needs login, bad input rejected, sessions are private, summary at the end; my push-up, curl and squat clips streamed frame by frame through the API must give the right exercise and rep count, also in the summary that gets saved |
 | FR-05 | `tests/test_fr05_health.py` | 3 | Health endpoint, unknown URL gives 404, CORS only allows the React dev server |
@@ -66,11 +69,11 @@ them run on GitHub.
 
 ### Known gaps
 
-- FR-02: the split by video is done in `train_classifier.split_by_video`, which has no unit
-  test yet.
-- FR-03, FR-04, FR-10: the end-to-end tests use one clip per exercise. Testing with my own
-  recordings found three bugs that the dataset videos did not show (WBS-R.5.1 to R.5.3), so
-  the clips are cut shortly after the last rep until those are fixed.
+- FR-03, FR-04, FR-10: the end-to-end tests use only my own clips (one per exercise, plus
+  full-length push-up and squat clips and a shallow-squat clip). They found three bugs that
+  the dataset videos did not show (WBS-R.5.1 to R.5.3).
+- `src/benchmark_speed.py` (a timing tool run by hand) and `src/copy_dataset.py` (unpacks
+  the Kaggle zip once) have no tests; they still count in the coverage total.
 - FR-03: one test case is marked as a known failure (`pushup_1_full.mp4` in
   `test_fr04_classifier.py`): with MediaPipe 1.5, getting up after push-ups is counted as a
   rep in the prediction script. It is

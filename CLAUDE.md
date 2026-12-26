@@ -52,5 +52,5 @@ Advisor: Prof. Dr. Mehmet Keskinöz.
 
 ## Progress
 - Phases 1 and 2 (2A ML, 2B Flask backend) complete. Phase R: R.0–R.7 done, released as
-  `v0.2.1` (2026-12-26). Open: R.8 coverage 67% -> 80% (NFR-07), before Phase 3; R.5.4 deferred
+  `v0.2.1` (2026-12-26). R.8 done: coverage 86%, CI gate 80% (NFR-07 met). R.5.4 deferred
   (issue #10). Phase 3 (React frontend) starts 2027-01-04. Status of every task: `docs/WBS.md`.
