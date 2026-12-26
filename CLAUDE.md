@@ -44,12 +44,13 @@ Advisor: Prof. Dr. Mehmet Keskinöz.
 - The API votes over the whole session (standing still must not flip the exercise).
 - Never rely on GC to close MediaPipe landmarkers (deadlocks pytest): close sessions explicitly
   (`SessionStore.close_all()`).
-- Known issue WBS-R.5.4: with MediaPipe 1.5, `pushup_1_full` counts 6 (elbow misread while
+- Known issue WBS-R.5.4 (GitHub issue #10): with MediaPipe 1.5, `pushup_1_full` counts 6 (elbow misread while
   getting up); test is a strict xfail. Needs a posture check.
 - pip-audit ignores Pillow CVE-2026-137940 (no fix, unused); remove when Pillow is fixed.
 - Before deploy (Phase 4E): own SECRET_KEY, Flask-Migrate, gunicorn 1 process + threads.
 - Deferred by roadmap: free-tier limits + Stripe (4D), demo videos and form score (4A).
 
 ## Progress
-- Phases 1 and 2 (2A ML, 2B Flask backend) complete. Phase R (workflow cleanup) in progress:
-  see `docs/WBS.md`. Phase 3 (React frontend) starts 2027-01-04.
+- Phases 1 and 2 (2A ML, 2B Flask backend) complete. Phase R: R.0–R.7 done, released as
+  `v0.2.1` (2026-12-26). Open: R.8 coverage 67% -> 80% (NFR-07), before Phase 3; R.5.4 deferred
+  (issue #10). Phase 3 (React frontend) starts 2027-01-04. Status of every task: `docs/WBS.md`.

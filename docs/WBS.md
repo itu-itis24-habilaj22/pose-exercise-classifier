@@ -45,7 +45,7 @@ Phase 2B, backend:
 | 2.13 | API documentation, Postman collection, CORS | FR-05 to FR-10 | `f021243`, `56d91b5` | Done |
 | 2.14 | Run the tests on GitHub Actions | | `049a89f`, `b515255` | Done |
 
-## Phase R: Bring Phases 1 and 2 into the workflow (Nov 24 to Dec 27, 2026)
+## Phase R: Bring Phases 1 and 2 into the workflow (Nov 24, 2026 to Jan 3, 2027)
 
 | WBS | Dates | Branch | Activity | Status |
 |---|---|---|---|---|
@@ -58,9 +58,10 @@ Phase 2B, backend:
 | R.5.1 | Dec 25 | `fix/wbs-r.5-shallow-squats` | Bug found with my clips: shallow squats (knee 102–116°) are not counted at 100/140 (2 of 5); threshold now 120/140 | Done (PR #5) |
 | R.5.2 | Dec 25 | `fix/wbs-r.5-short-dips` | Bug found with my clips: a one-frame pose glitch after the last push-up counts as an extra rep; the counter now needs 2 frames below the threshold | Done (PR #6) |
 | R.5.3 | Dec 26 | `fix/wbs-r.5-exercise-switch` | Bug found with my clips: standing still after squats switches the detected exercise to curl, so the summary would save the wrong exercise; the API now votes over the whole session | Done (PR #7) |
-| R.5.4 | | `fix/wbs-r.5-pushup-posture` | Bug found by CI (MediaPipe 1.5): while getting up after push-ups, the elbow is read as bent (64°) for 4 frames and a 6th push-up is counted; needs a posture check (body roughly horizontal). The test is marked as a known failure until then | Deferred (known issue in `v0.2.1`) |
+| R.5.4 | | `fix/wbs-r.5-pushup-posture` | Bug found by CI (MediaPipe 1.5): while getting up after push-ups, the elbow is read as bent (64°) for 4 frames and a 6th push-up is counted; needs a posture check (body roughly horizontal). The test is marked as a known failure until then | Deferred (known issue in `v0.2.1`, issue #10) |
 | R.6 | Dec 26 | `chore/wbs-r.6-cleanup` | Move learning scripts out of `src/`, pin versions, trim the progress log | Done (PR #8) |
 | R.7 | Dec 26 | `docs/wbs-r.7-release-v0.2.1` | Changelog for `v0.2.1`, then tag and GitHub Release | Done (tag `v0.2.1`) |
+| R.8 | Dec 27 to Jan 3 | `test/wbs-r.8-coverage-80` | Tests for the untested parts, mainly the training scripts (on small made-up data); coverage gate from 67% to 80% (NFR-07) | Planned |
 
 ## Phase 3: Frontend and integration (Jan 4 to Feb 28, 2027)
 

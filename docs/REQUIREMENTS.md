@@ -39,7 +39,7 @@ using IDs, so for those I matched the existing tests to the requirements afterwa
 | NFR-04 | Passwords stored only as bcrypt hashes; no secrets in the repository | 2 | Met |
 | NFR-05 | Served over HTTPS, so phone browsers allow camera access | 4 | Planned |
 | NFR-06 | Usable on desktop and phone browsers | 3–4 | Planned |
-| NFR-07 | Test coverage of at least 80% for the backend and the ML modules | R | In progress: 67% in CI (gate in `ci.yml`) |
+| NFR-07 | Test coverage of at least 80% for the backend and the ML modules | R | Not met yet: 67% in CI (gate in `ci.yml`); planned as WBS-R.8 |
 
 The numbers for NFR-01 to NFR-03 and how they were measured are in
 [ML_MODEL_DOCS.md](ML_MODEL_DOCS.md).
