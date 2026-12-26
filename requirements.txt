@@ -1,29 +1,33 @@
+# Versions are pinned with ~= ("compatible release"): ~=3.1.3 allows bug-fix updates such as
+# 3.1.4, but not 3.2. They are the versions CI last tested and scanned (Dec 2026). To move to
+# newer versions, change the pins in a PR so CI tests them first.
+
 # Pose estimation & video
-mediapipe>=0.10.14
-opencv-python>=4.9
+mediapipe~=1.5.0
+opencv-python~=5.1.0
 
 # Data & numerics
-numpy>=1.26
-pandas>=2.1
-scipy>=1.11
+numpy~=2.5.5
+pandas~=3.1.2
+scipy~=1.18.1
 
 # Machine learning
-scikit-learn>=1.4
-joblib>=1.3
-# Deep-learning sequence model (LSTM). CPU-only build (no NVIDIA GPU needed):
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu
-torch>=2.2
+scikit-learn~=1.10.0
+joblib~=1.6.0
+# Deep-learning sequence model (LSTM). Install the CPU-only build first (no NVIDIA GPU needed):
+#   pip install "torch~=2.16.0" --index-url https://download.pytorch.org/whl/cpu
+torch~=2.16.0
 
 # Backend (Phase 2B)
-flask>=3.0
-flask-sqlalchemy>=3.1
-psycopg[binary]>=3.2   # PostgreSQL driver
-python-dotenv>=1.0     # reads settings from .env
-bcrypt>=4.1            # password hashing
-pyjwt>=2.8             # login tokens
-flask-cors>=4.0        # lets the React website call the API
+flask~=3.1.3
+flask-sqlalchemy~=3.1.1
+psycopg[binary]~=3.3.11   # PostgreSQL driver
+python-dotenv~=1.2.5      # reads settings from .env
+bcrypt~=5.1.0             # password hashing
+pyjwt~=2.15.1             # login tokens
+flask-cors~=6.0.5         # lets the React website call the API
 
 # Utilities
-tqdm>=4.66
+tqdm~=4.70.2
 
 # Development and testing tools (pytest, ruff, Jupyter, plots): requirements-dev.txt

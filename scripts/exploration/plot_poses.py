@@ -1,19 +1,23 @@
 """Plot keypoints from an extracted pose CSV over time, before and after normalization.
 
 Usage (from the project root, with .venv activated):
-    python src/plot_poses.py data/poses/video.csv
-    python src/plot_poses.py data/poses/video.csv --landmarks right_knee right_wrist
+    python scripts/exploration/plot_poses.py data/poses/video.csv
+    python scripts/exploration/plot_poses.py data/poses/video.csv --landmarks right_knee right_wrist
 
 Saves the figure next to the CSV as <name>_plot.png and opens it in a window.
 """
 
 import argparse
+import sys
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+# This script lives in scripts/exploration/; the project code it uses is in src/.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from extract_poses import LANDMARK_NAMES, load_keypoints
-from features import normalize_keypoints
+import matplotlib.pyplot as plt  # noqa: E402
+
+from extract_poses import LANDMARK_NAMES, load_keypoints  # noqa: E402
+from features import normalize_keypoints  # noqa: E402
 
 COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]  # one fixed color per landmark
 

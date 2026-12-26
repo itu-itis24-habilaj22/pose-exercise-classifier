@@ -3,27 +3,22 @@
 Expects one subfolder per exercise, e.g. data/raw_videos/squat/*.mp4.
 
 Usage (from the project root, with .venv activated):
-    python src/explore_videos.py
-    python src/explore_videos.py --folder data/raw_videos
+    python scripts/exploration/explore_videos.py
+    python scripts/exploration/explore_videos.py --folder data/raw_videos
 """
 
 import argparse
+import sys
 from pathlib import Path
 
-import cv2
-import pandas as pd
+# This script lives in scripts/exploration/; the project code it uses is in src/.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from pose_demo import PROJECT_ROOT
+import cv2  # noqa: E402
+import pandas as pd  # noqa: E402
 
-VIDEO_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv"}
-
-
-def find_videos(folder):
-    """Yield (exercise, path) for every video in folder/<exercise>/."""
-    for exercise_dir in sorted(p for p in folder.iterdir() if p.is_dir()):
-        for path in sorted(exercise_dir.iterdir()):
-            if path.suffix.lower() in VIDEO_EXTENSIONS:  # .MOV and .mov both count
-                yield exercise_dir.name, path
+from extract_poses import find_videos  # noqa: E402
+from pose_demo import PROJECT_ROOT  # noqa: E402
 
 
 def video_info(path):

@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install ruff
-        run: pip install "ruff>=0.6"
+        run: pip install "ruff~=0.17.8"  # same pin as requirements-dev.txt
 
       - name: Run ruff (settings in pyproject.toml)
         run: ruff check .
@@ -48,7 +48,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           # CPU-only PyTorch (much smaller than the default GPU build)
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch~=2.16.0" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt
 
       # The model files are not in git; they are attached to the v0.2.0-baseline release.
@@ -82,8 +82,8 @@ jobs:
       - name: Install Python packages
         run: |
           python -m pip install --upgrade pip setuptools
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements.txt pip-audit
+          pip install "torch~=2.16.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt "pip-audit~=2.10.1"
 
       # torch is skipped ("not found on PyPI") because the CPU build comes from
       # PyTorch's own server; that is a warning, not a failure.

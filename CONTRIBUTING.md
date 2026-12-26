@@ -10,7 +10,7 @@ including mine.
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install "torch~=2.16.0" --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 ```
 

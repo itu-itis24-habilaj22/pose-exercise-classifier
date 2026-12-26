@@ -31,7 +31,7 @@ git clone https://github.com/itu-itis24-habilaj22/pose-exercise-classifier.git
 cd pose-exercise-classifier
 python -m venv .venv
 .venv\Scripts\activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install "torch~=2.16.0" --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 ```
 
@@ -67,9 +67,16 @@ not committed to the repository (`data/` is git-ignored).
 ## Project structure
 
 ```
-src/
-  pose_demo.py           live pose detection and skeleton drawing
-  counter_demo.py        live rep counter (webcam or video)
+backend/                 Flask API (run: python -m backend.app)
+  app.py                 app factory, CORS, init-db command
+  config.py, db.py       settings from .env, SQLAlchemy
+  auth.py                bcrypt passwords, JWT tokens, login/premium checks
+  ml_engine.py           live detection sessions (MediaPipe + LSTM + rep counters)
+  models/                users, exercises, workouts, exercise history
+  routes/                health, auth, exercises, workouts, history/stats, detection
+src/                     ML pipeline (also used by the backend)
+  pose_demo.py           pose detection and skeleton drawing (live demo)
+  counter_demo.py        rep counter measurements (live demo)
   predict.py             full pipeline: video -> exercise + reps
   features.py            joint angles, wrist height, keypoint normalization
   rep_counter.py         rep counting with two thresholds; per-exercise settings
@@ -80,10 +87,14 @@ src/
   train_classifier.py    Random Forest baseline
   train_lstm.py          LSTM classifier (used model)
   benchmark_speed.py     time per frame of each pipeline step
-  explore_videos.py, plot_poses.py, opencv_*_basics.py   exploration and learning scripts
-tests/                   unit tests (pytest)
-docs/ML_MODEL_DOCS.md    model documentation
-models/                  trained models (git-ignored)
+scripts/exploration/     learning and exploration scripts from Phase 1 (OpenCV basics,
+                         video summary, pose plots); not part of the app
+tests/                   pytest; file names carry the requirement ID (test_fr06_auth.py)
+  fixtures/videos/       short clips I recorded for the end-to-end tests
+notebooks/               classifier training notebook with results
+docs/                    requirements, WBS, ML model docs, API docs, Postman collection
+.github/                 CI workflow (lint, test, dependency-scan) and PR template
+models/                  model files (git-ignored; download from the v0.2.0-baseline release)
 data/                    videos, poses, sequences (git-ignored)
 ```
 

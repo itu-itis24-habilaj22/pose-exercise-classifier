@@ -15,11 +15,9 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 source = ["backend", "src"]
-# Learning scripts and interactive demos (webcam windows): not tested, so not counted.
+# Interactive demos (webcam windows): not tested, so not counted. The learning scripts are
+# in scripts/exploration/, outside the measured folders.
 omit = [
-    "src/opencv_*_basics.py",
-    "src/explore_videos.py",
-    "src/plot_poses.py",
     "src/pose_demo.py",
     "src/counter_demo.py",
 ]
