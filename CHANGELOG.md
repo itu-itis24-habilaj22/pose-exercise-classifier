@@ -6,6 +6,10 @@ a GitHub Release, and the WBS IDs point to [docs/WBS.md](docs/WBS.md).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-26
+
+The end of Phase R: every requirement of the phase is met, including 80% test coverage.
+
 ### Added
 - Tests for the parts of the ML pipeline that only ever ran by hand: pose extraction, the
   video quality check, building the training sequences, the split by video, and both
@@ -16,6 +20,9 @@ a GitHub Release, and the WBS IDs point to [docs/WBS.md](docs/WBS.md).
 
 ### Changed
 - The coverage minimum in CI went from 67% to 80%, so NFR-07 is met. (WBS-R.8)
+
+### Known issues
+- The extra push-up when getting up is still open, now as issue #10 (WBS-R.5.4).
 
 ## [0.2.1] - 2026-12-26
 
@@ -101,6 +108,7 @@ before the workflow rework. Everything up to here was committed straight to `mai
   stats, premium progress and the live detection API. (WBS-2.7 to 2.12)
 - API documentation, Postman collection, and tests on GitHub Actions. (WBS-2.13, 2.14)
 
-[Unreleased]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/compare/v0.2.0-baseline...v0.2.1
 [0.2.0-baseline]: https://github.com/itu-itis24-habilaj22/pose-exercise-classifier/releases/tag/v0.2.0-baseline

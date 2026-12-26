@@ -45,7 +45,7 @@ Phase 2B, backend:
 | 2.13 | API documentation, Postman collection, CORS | FR-05 to FR-10 | `f021243`, `56d91b5` | Done |
 | 2.14 | Run the tests on GitHub Actions | | `049a89f`, `b515255` | Done |
 
-## Phase R: Bring Phases 1 and 2 into the workflow (Nov 24, 2026 to Jan 3, 2027)
+## Phase R: Bring Phases 1 and 2 into the workflow (Nov 24 to Dec 26, 2026)
 
 | WBS | Dates | Branch | Activity | Status |
 |---|---|---|---|---|
@@ -61,7 +61,8 @@ Phase 2B, backend:
 | R.5.4 | | `fix/wbs-r.5-pushup-posture` | Bug found by CI (MediaPipe 1.5): while getting up after push-ups, the elbow is read as bent (64°) for 4 frames and a 6th push-up is counted; needs a posture check (body roughly horizontal). The test is marked as a known failure until then | Deferred (known issue in `v0.2.1`, issue #10) |
 | R.6 | Dec 26 | `chore/wbs-r.6-cleanup` | Move learning scripts out of `src/`, pin versions, trim the progress log | Done (PR #8) |
 | R.7 | Dec 26 | `docs/wbs-r.7-release-v0.2.1` | Changelog for `v0.2.1`, then tag and GitHub Release | Done (tag `v0.2.1`) |
-| R.8 | Dec 26 | `test/wbs-r.8-coverage-80` | Tests for pose extraction, the quality check, building sequences and both training scripts (on small made-up data); coverage 67% to 86%, gate raised to 80% (NFR-07) | Done |
+| R.8 | Dec 26 | `test/wbs-r.8-coverage-80` | Tests for pose extraction, the quality check, building sequences and both training scripts (on small made-up data); coverage 67% to 86%, gate raised to 80% (NFR-07) | Done (PR #12) |
+| R.9 | Dec 26 | `docs/wbs-r.9-release-v0.2.2` | Changelog for `v0.2.2`, then tag and GitHub Release (end of Phase R) | Done (tag `v0.2.2`) |
 
 ## Phase 3: Frontend and integration (Jan 4 to Feb 28, 2027)
 
