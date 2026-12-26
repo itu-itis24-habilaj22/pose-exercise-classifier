@@ -23,4 +23,5 @@ ffmpeg -i ORIGINAL -t SECONDS -vf "scale=-2:480" -c:v libx264 -crf 28 -preset sl
 `pushup_1.mp4`, `squat_1.mp4` and `squat_2.mp4` are cut shortly after the last rep, because
 getting up or standing still at the end caused problems. Each problem got its own fix and
 test clip (see `docs/WBS.md`): `squat_2.mp4` for shallow squats (WBS-R.5.1) and
-`pushup_1_full.mp4` for a one-frame glitch when getting up (WBS-R.5.2).
+`pushup_1_full.mp4` for a one-frame glitch when getting up (WBS-R.5.2). On Linux that
+moment is misread for longer, which is still open (WBS-R.5.4).

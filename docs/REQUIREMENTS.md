@@ -71,6 +71,10 @@ them run on GitHub.
 - FR-03, FR-04, FR-10: the end-to-end tests use one clip per exercise. Testing with my own
   recordings found three bugs that the dataset videos did not show (WBS-R.5.1 to R.5.3), so
   the clips are cut shortly after the last rep until those are fixed.
+- FR-03: one test case is marked as a known failure on Linux (`pushup_1_full.mp4` in
+  `test_fr04_classifier.py`): getting up after push-ups is counted as a rep there. It is
+  fixed in WBS-R.5.4; the mark is `strict`, so the test fails as soon as it starts passing
+  and the mark has to be removed.
 - NFR-01 to NFR-03 are measured by scripts (`train_lstm.py`, `predict.py`,
   `benchmark_speed.py`), not by automated tests. NFR-03 becomes a test in WBS-4.5.
 - NFR-04 "no secrets in the repository" is kept by `.gitignore` (`.env` is never committed),

@@ -181,7 +181,9 @@ Roadmap target: < 100 ms per frame. Pose detection takes almost all the time.
   exercise and counted 5 of 6 clips right, but found three problems the dataset did not
   show: shallow squats (knee only down to 102–116°) were not counted (fixed in R.5.1), a
   one-frame pose glitch when getting up counted an extra push-up on a 480p copy (fixed in
-  R.5.2), and in the live API standing
+  R.5.2; on Linux the same moment is misread for 4 frames, which still counts an extra
+  push-up in the prediction script and needs a posture check, WBS-R.5.4), and in the live
+  API standing
   still after squats switched the detected exercise to curl. They are fixed separately
   (WBS-R.5.1 to R.5.3).
 - **License.** The dataset is CC BY-NC-SA 4.0 and mostly sourced from YouTube, so the
