@@ -34,7 +34,6 @@ from rep_counter import EXERCISES, make_counter  # noqa: E402
 from train_lstm import load_lstm  # noqa: E402
 
 SCALE_FRAMES = 150   # recent frames used to estimate the body size for normalization (~5 s)
-VOTE_WINDOWS = 5     # the last classifications vote on the exercise (smooths single errors)
 MAX_SESSIONS = 20    # each session holds a MediaPipe tracker in memory
 IDLE_SECONDS = 600   # sessions without frames for 10 minutes are closed
 
@@ -69,7 +68,10 @@ class DetectionSession:
         self.recent = deque(maxlen=SCALE_FRAMES)  # keypoints (33, 4) of recent frames
         self.missing_in_a_row = 0
         self.since_classified = 0
-        self.votes = deque(maxlen=VOTE_WINDOWS)
+        # Every classification of the session votes. One session is one set of one exercise,
+        # so a few seconds of standing still at the end (which looks like a curl) can't
+        # outvote the whole set. Only the last 5 votes counted before (WBS-R.5.3).
+        self.votes = Counter()
         self.counters = {name: make_counter(name) for name in EXERCISES}
 
     def process(self, image_bgr):
@@ -117,15 +119,15 @@ class DetectionSession:
         window = normalized[-SEQUENCE_LENGTH:, :, :2].reshape(1, SEQUENCE_LENGTH, -1)
         with torch.no_grad():
             predicted = self.model(torch.from_numpy(window.astype(np.float32))).argmax(dim=1)
-        self.votes.append(self.classes[int(predicted)])
+        self.votes[self.classes[int(predicted)]] += 1
         self.since_classified = 0
 
     def detected_exercise(self):
-        """(exercise, share of the recent votes) or (None, None) before the first vote."""
+        """(exercise, share of the session's votes) or (None, None) before the first vote."""
         if not self.votes:
             return None, None
-        exercise, count = Counter(self.votes).most_common(1)[0]
-        return exercise, count / len(self.votes)
+        exercise, count = self.votes.most_common(1)[0]
+        return exercise, count / self.votes.total()
 
     def counted_exercise(self):
         return self.chosen_exercise or self.detected_exercise()[0]

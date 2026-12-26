@@ -57,7 +57,7 @@ Phase 2B, backend:
 | R.5 | Dec 25 | `test/wbs-r.5-ml-tests-in-ci` | Run the detection tests in CI with my own clips and the models from the release, add a classifier test, raise the coverage gate | In progress |
 | R.5.1 | Dec 25 | `fix/wbs-r.5-shallow-squats` | Bug found with my clips: shallow squats (knee 102–116°) are not counted at 100/140 (2 of 5); threshold now 120/140 | In progress |
 | R.5.2 | Dec 25 | `fix/wbs-r.5-short-dips` | Bug found with my clips: a one-frame pose glitch after the last push-up counts as an extra rep; the counter now needs 2 frames below the threshold | In progress |
-| R.5.3 | | `fix/wbs-r.5-exercise-switch` | Bug found with my clips: standing still after squats switches the detected exercise to curl, so the summary would save the wrong exercise | Planned |
+| R.5.3 | Dec 26 | `fix/wbs-r.5-exercise-switch` | Bug found with my clips: standing still after squats switches the detected exercise to curl, so the summary would save the wrong exercise; the API now votes over the whole session | In progress |
 | R.5.4 | | `fix/wbs-r.5-pushup-posture` | Bug found by CI on Linux: while getting up after push-ups, MediaPipe reads the elbow as bent (64°) for 4 frames and a 6th push-up is counted; needs a posture check (body roughly horizontal). The test is marked as a known failure on Linux until then | Planned |
 | R.6 | Dec 21 to Dec 24 | `chore/wbs-r.6-cleanup` | Move learning scripts out of `src/`, pin versions, trim the progress log | Planned |
 | R.7 | Dec 27 | none | Tag and release `v0.2.1` | Planned |

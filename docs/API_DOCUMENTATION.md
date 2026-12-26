@@ -171,9 +171,10 @@ Body: **form-data** with one field `frame` = a JPEG or PNG image (max 2 MB; 640Ã
                 "counted_exercise": "pushup", "reps": 2, "form_score": null,
                 "landmarks": [[0.512, 0.318, 0.998], ...]}}
 ```
-- `detected_exercise`: the classifier's answer (a vote over its last 5 predictions, made every
-  15 frames); null during the first ~30 frames with a person in view. `confidence`: the share
-  of those votes.
+- `detected_exercise`: the classifier's answer (a vote over all its predictions in the session,
+  made every 15 frames); null during the first ~30 frames with a person in view. `confidence`:
+  the share of those votes. A session is meant for one set of one exercise; start a new
+  session for the next exercise.
 - `counted_exercise`: the exercise whose reps are counted (the chosen one, else the detected one).
 - `landmarks`: the 33 MediaPipe body points as `[x, y, visibility]`, x and y as fractions of
   the image width and height (0â€“1), for drawing the skeleton; null when no person is found.

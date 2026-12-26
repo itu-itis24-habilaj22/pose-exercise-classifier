@@ -178,14 +178,15 @@ Roadmap target: < 100 ms per frame. Pose detection takes almost all the time.
 - Thresholds were tuned on the same dataset type. A person who squats or curls with a very
   short range of motion may not be counted.
 - **Testing on my own recordings** (December 2026, 6 clips, 29 reps) recognized every
-  exercise and counted 5 of 6 clips right, but found three problems the dataset did not
-  show: shallow squats (knee only down to 102–116°) were not counted (fixed in R.5.1), a
-  one-frame pose glitch when getting up counted an extra push-up on a 480p copy (fixed in
-  R.5.2; on Linux the same moment is misread for 4 frames, which still counts an extra
-  push-up in the prediction script and needs a posture check, WBS-R.5.4), and in the live
-  API standing
-  still after squats switched the detected exercise to curl. They are fixed separately
-  (WBS-R.5.1 to R.5.3).
+  exercise and counted 5 of 6 clips right, but found problems the dataset did not show:
+  - shallow squats (knee only down to 102–116°) were not counted: fixed in WBS-R.5.1
+    (squat threshold 120/140);
+  - a one-frame pose glitch while getting up counted an extra push-up on a 480p copy: fixed
+    in WBS-R.5.2 (2 frames below the threshold needed);
+  - on Linux the same moment is misread for 4 frames, which still counts an extra push-up in
+    the prediction script: open, needs a posture check (WBS-R.5.4);
+  - in the live API, standing still after squats switched the detected exercise to curl:
+    fixed in WBS-R.5.3 (the API votes over the whole session, not the last 5 predictions).
 - **License.** The dataset is CC BY-NC-SA 4.0 and mostly sourced from YouTube, so the
   trained classifier may only be used non-commercially. Charging for the app (premium
   tier) would need a classifier retrained on data that allows commercial use.

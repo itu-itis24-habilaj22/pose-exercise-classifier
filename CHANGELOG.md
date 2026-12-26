@@ -38,6 +38,9 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
   project never uses it. The ignore comes out when Pillow releases a fix. (WBS-R.5)
 
 ### Fixed
+- The live detection API decides the exercise from all votes of the session instead of the
+  last 5. Before, standing still for a few seconds after squats switched it to curl, and the
+  set would have been saved as curls. (WBS-R.5.3)
 - A single misread frame no longer counts as a rep: the value has to stay below the "down"
   threshold for 2 frames in a row. A glitch when I got up after my push-ups had counted a
   6th one. Checked on all evaluation videos (50 push-ups, 23 curls, 22 squats, all right).
