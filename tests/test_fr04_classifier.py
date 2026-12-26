@@ -42,9 +42,9 @@ def test_no_person_means_no_answer(lstm):
         "pushup_1_full.mp4", "pushup", 5,  # with getting up at the end (WBS-R.5.2)
         marks=pytest.mark.xfail(
             strict=True,
-            reason="Known bug WBS-R.5.4: MediaPipe 1.5 misreads the elbow as bent (64 deg) for "
-                   "4 frames while getting up, which counts a 6th push-up. Needs a posture "
-                   "check. strict: once it passes, remove this mark.")),
+            reason="Known bug WBS-R.5.4 (issue #10): MediaPipe 1.5 misreads the elbow as "
+                   "bent (64 deg) for 4 frames while getting up, which counts a 6th push-up. "
+                   "Needs a posture check. strict: once it passes, remove this mark.")),
     ("curl_1.mp4", "curl", 5),
     ("squat_1.mp4", "squat", 4),
     ("squat_2.mp4", "squat", 5),  # shallow squats (WBS-R.5.1)
