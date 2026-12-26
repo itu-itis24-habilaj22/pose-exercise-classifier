@@ -1,7 +1,7 @@
 """OpenCV basics: the core image operations used later on video frames.
 
 Usage (from the project root, with .venv activated):
-    python src/opencv_image_basics.py path/to/photo.jpg
+    python scripts/exploration/opencv_image_basics.py path/to/photo.jpg
 
 Shows the original, grayscale and edge images side by side, and saves the
 result next to the input as <name>_basics.jpg. Press any key to close.

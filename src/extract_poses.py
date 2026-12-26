@@ -21,8 +21,18 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from explore_videos import find_videos
 from pose_demo import DEFAULT_MODEL, PROJECT_ROOT, create_landmarker
+
+VIDEO_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv"}
+
+
+def find_videos(folder):
+    """Yield (exercise, path) for every video in folder/<exercise>/."""
+    for exercise_dir in sorted(p for p in folder.iterdir() if p.is_dir()):
+        for path in sorted(exercise_dir.iterdir()):
+            if path.suffix.lower() in VIDEO_EXTENSIONS:  # .MOV and .mov both count
+                yield exercise_dir.name, path
+
 
 # The 33 MediaPipe Pose landmarks, in index order (0 = nose, ..., 32 = right_foot_index).
 LANDMARK_NAMES = [

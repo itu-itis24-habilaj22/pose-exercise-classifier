@@ -2,7 +2,7 @@
 
 When a clip gives the wrong number of reps, "6 != 5" alone doesn't say why. This lists
 when each rep was counted and every stretch where the value was below the "down"
-threshold, so a failing run (for example on GitHub's Linux machine) shows the cause.
+threshold, so a failing run (for example on GitHub) shows the cause.
 """
 from rep_counter import EXERCISES, make_counter
 

@@ -31,6 +31,15 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
   `test_fr06_auth.py`. The tests themselves did not change. (WBS-R.4, #3)
 - The detection test uses my own clips instead of Kaggle videos, and the coverage minimum
   went from 54% to 67%. (WBS-R.5)
+- The four Phase 1 learning scripts (OpenCV image and video basics, `explore_videos.py`,
+  `plot_poses.py`) moved from `src/` to `scripts/exploration/`, so `src/` only has the code
+  the product uses. `find_videos` moved into `extract_poses.py`, which needs it. (WBS-R.6)
+- Every package in `requirements.txt` and `requirements-dev.txt` is pinned with `~=` to the
+  version CI tests, and CI installs ruff, torch and pip-audit with the same pins. (WBS-R.6)
+- The push-up test that counts 6 is now a known failure everywhere, not only on Linux. After
+  pinning I upgraded my own setup and got the same 6, so the difference was MediaPipe 1.0.1
+  against 1.5, not the operating system. (WBS-R.6)
+- The README's project structure matches the folders as they are now. (WBS-R.6)
 
 ### Security
 - The dependency scan ignores CVE-2026-137940, a crash in Pillow's ImageMath with no fixed
@@ -44,8 +53,9 @@ Phase R: bringing the work of Phases 1 and 2 into a branch and pull request work
 - A single misread frame no longer counts as a rep: the value has to stay below the "down"
   threshold for 2 frames in a row. A glitch when I got up after my push-ups had counted a
   6th one. Checked on all evaluation videos (50 push-ups, 23 curls, 22 squats, all right).
-  On GitHub's Linux machine the same moment is misread for 4 frames and still counts a 6th
-  push-up; that test case is marked as a known failure there until a posture check is added
+  With MediaPipe 1.5 (which CI used already) the same moment is misread for 4 frames and
+  still counts a 6th push-up; that test case is marked as a known failure until a posture check
+  is added
   (WBS-R.5.4). A wrong rep count in the tests now explains itself (when each rep was counted
   and every dip below the threshold). (WBS-R.5.2)
 - Shallow squats are counted: the squat threshold went from 100/140 to 120/140 after my own

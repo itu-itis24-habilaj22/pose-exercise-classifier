@@ -1,8 +1,8 @@
 """OpenCV basics: read a video (or webcam) frame by frame and display it.
 
 Usage (from the project root, with .venv activated):
-    python src/opencv_video_basics.py                         # webcam
-    python src/opencv_video_basics.py data/samples/video.mp4  # video file
+    python scripts/exploration/opencv_video_basics.py                         # webcam
+    python scripts/exploration/opencv_video_basics.py data/samples/video.mp4  # video file
 
 Press Q or Esc to quit, Space to pause.
 """

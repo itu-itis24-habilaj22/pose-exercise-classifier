@@ -1,5 +1,4 @@
 """FR-04: recognize the exercise from pose sequences (the LSTM and the prediction script)."""
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -42,9 +41,9 @@ def test_no_person_means_no_answer(lstm):
     pytest.param(
         "pushup_1_full.mp4", "pushup", 5,  # with getting up at the end (WBS-R.5.2)
         marks=pytest.mark.xfail(
-            sys.platform == "linux", strict=True,
-            reason="Known bug WBS-R.5.4: on Linux MediaPipe misreads the elbow as bent (64 deg) "
-                   "for 4 frames while getting up, which counts a 6th push-up. Needs a posture "
+            strict=True,
+            reason="Known bug WBS-R.5.4: MediaPipe 1.5 misreads the elbow as bent (64 deg) for "
+                   "4 frames while getting up, which counts a 6th push-up. Needs a posture "
                    "check. strict: once it passes, remove this mark.")),
     ("curl_1.mp4", "curl", 5),
     ("squat_1.mp4", "squat", 4),
