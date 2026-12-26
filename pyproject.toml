@@ -3,6 +3,8 @@
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Where our own modules live (for import sorting): the root, src/ and tests/ helpers.
+src = [".", "src", "tests"]
 
 [tool.ruff.lint]
 # E = style errors, F = likely bugs (unused imports, undefined names), I = import order
