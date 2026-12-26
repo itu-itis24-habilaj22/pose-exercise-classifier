@@ -64,7 +64,7 @@ jobs:
           EOF
 
       - name: Run the tests with a coverage minimum
-        run: python -m pytest -v --cov --cov-report=term-missing --cov-fail-under=67
+        run: python -m pytest -v --cov --cov-report=term-missing --cov-fail-under=80
 
   dependency-scan:
     runs-on: ubuntu-24.04
