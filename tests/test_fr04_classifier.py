@@ -7,6 +7,7 @@ import torch
 
 from backend.ml_engine import models_available
 from predict import DEFAULT_CLASSIFIER, analyze_video, classify, count_reps
+from rep_trace import explain_reps
 from train_lstm import load_lstm
 
 VIDEOS = Path(__file__).resolve().parent / "fixtures" / "videos"
@@ -49,4 +50,4 @@ def test_prediction_script_on_my_clips(lstm, video, exercise, reps):
     predicted, votes = classify(keypoints, aspect_ratio, model, classes)
     assert predicted == exercise
     assert votes[exercise] > sum(votes.values()) / 2  # a clear majority, not just the most
-    assert count_reps(values[exercise], exercise) == reps
+    assert count_reps(values[exercise], exercise) == reps, explain_reps(values[exercise], exercise)
